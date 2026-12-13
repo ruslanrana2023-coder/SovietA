@@ -10,12 +10,14 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 platform-tools'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
       - name: Unpack and Build APK
         run: |
-          unzip -q SOVIET_ADMIN_TOOLS_2_0_full_github.zip
+          python3 -c "import glob, zipfile; zipfile.ZipFile(glob.glob('*.zip')[0]).extractall('.')"
           cd SovietAdminTools_2_0
           gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
